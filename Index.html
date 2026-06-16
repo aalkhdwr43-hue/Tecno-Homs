@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تكنو حمص — كتالوج الأجهزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1F3A;
+    --blue: #1E6FFF;
+    --cream: #F7F5F1;
+    --slate: #5A6472;
+    --green: #2BAE66;
+    --red: #D64545;
+    --line: rgba(11,31,58,0.10);
+    --radius: 14px;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+  }
+
+  h1,h2,h3, .brand, .price{
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* ===== Topbar ===== */
+  .topbar{
+    background: var(--navy);
+    color: var(--cream);
+    padding: 18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand{
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .dot{
+    width:10px;height:10px;border-radius:50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgba(30,111,255,0.25);
+  }
+  .brand small{
+    display:block;
+    font-family:'Tajawal',sans-serif;
+    font-weight:400;
+    font-size:12px;
+    opacity:0.7;
+  }
+
+  .search-wrap{
+    flex:1;
+    max-width: 420px;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-wrap input{
+    width:100%;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: var(--cream);
+    font-family:'Tajawal',sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: background .2s;
+  }
+  .search-wrap input::placeholder{ color: rgba(247,245,241,0.5); }
+  .search-wrap input:focus{ background: rgba(255,255,255,0.15); }
+
+  .lock-btn{
+    background: transparent;
+    border: 1px solid rgba(247,245,241,0.25);
+    color: var(--cream);
+    width:40px; height:40px;
+    border-radius: 50%;
+    cursor:pointer;
+    font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+    transition: border-color .2s, background .2s;
+    flex-shrink:0;
+  }
+  .lock-btn:hover{ background: rgba(255,255,255,0.08); border-color: var(--blue); }
+
+  /* ===== Hero ===== */
+  .hero{
+    padding: 36px 24px 18px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero h1{
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .hero h1 span{ color: var(--blue); }
+  .hero p{
+    color: var(--slate);
+    margin:0;
+    font-size: 15px;
+  }
+
+  .filters{
+    display:flex;
+    gap:8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .filter-chip{
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-family:'Tajawal',sans-serif;
+    cursor: pointer;
+    transition: all .15s;
+    font-weight: 500;
+  }
+  .filter-chip:hover{ border-color: var(--blue); }
+  .filter-chip.active{
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  /* ===== Grid ===== */
+  .grid{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 22px;
+  }
+
+  .card{
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    display:flex;
+    flex-direction: column;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -18px rgba(11,31,58,0.35);
+  }
+
+  .card-img{
+    width:100%;
+    aspect-ratio: 4/3;
+    background: var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-img img{
+    width:100%; height:100%; object-fit: cover;
+  }
+  .card-img .ph{
+    color: var(--slate);
+    font-size: 13px;
+    text-align:center;
+    padding: 0 20px;
+  }
+
+  .badge{
+    position:absolute;
+    top:10px; right:10px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family:'Cairo',sans-serif;
+    color:#fff;
+  }
+  .badge.in{ background: var(--green); }
+  .badge.out{ background: var(--red); }
+  .badge.qty{ background: var(--blue); }
+
+  .card-body{
+    padding: 16px 16px 18px;
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    flex:1;
+  }
+  .card-body h3{
+    margin:0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .price{
+    color: var(--blue);
+    font-weight: 900;
+    font-size: 19px;
+  }
+  .price small{
+    font-size: 12px;
+    color: var(--slate);
+    font-family:'Tajawal',sans-serif;
+    font-weight: 400;
+    margin-right: 4px;
+  }
+
+  .spec-sheet{
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+    padding: 10px 0;
+    display:flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .spec-row{
+    display:flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--slate);
+  }
+  .spec-row b{
+    color: var(--navy);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+
+  .card-actions{
+    display:flex;
+    gap:8px;
+    margin-top: auto;
+  }
+  .btn-edit, .btn-del{
+    flex:1;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--navy);
+    padding: 9px;
+    border-radius: 8px;
+    font-family:'Tajawal',sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor:pointer;
+    transition: all .15s;
+  }
+  .btn-edit:hover{ border-color: var(--blue); color: var(--blue); }
+  .btn-del:hover{ border-color: var(--red); color: var(--red); }
+
+  .admin-only{ display:none; }
+  body.admin .admin-only{ display:flex; }
+
+  /* ===== Empty state ===== */
+  .empty{
+    grid-column: 1/-1;
+    text-align:center;
+    padding: 60px 20px;
+    color: var(--slate);
+  }
+  .empty h3{ color: var(--navy); margin-bottom: 6px; }
+
+  /* ===== Floating add button ===== */
+  .add-fab{
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    background: var(--blue);
+    color:#fff;
+    border:none;
+    width: 56px; height:56px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor:pointer;
+    box-shadow: 0 10px 24px -8px rgba(30,111,255,0.6);
+    z-index: 60;
+    display:none;
+    align-items:center; justify-content:center;
+    transition: transform .15s;
+  }
+  body.admin .add-fab{ display:flex; }
+  .add-fab:hover{ transform: scale(1.06); }
+
+  /* ===== Modal / Drawer ===== */
+  .overlay{
+    position: fixed; inset:0;
+    background: rgba(11,31,58,0.45);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding: 16px;
+  }
+  .overlay.open{ display:flex; }
+
+  .panel{
+    background:#fff;
+    border-radius: 18px;
+    max-width: 480px;
+    width:100%;
+    max-height: 90vh;
+    overflow-y:auto;
+    padding: 26px;
+  }
+  .panel h2{
+    margin:0 0 4px;
+    font-size: 21px;
+  }
+  .panel .sub{
+    color: var(--slate);
+    font-size: 13px;
+    margin: 0 0 18px;
+  }
+
+  .field{
+    display:flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .field label{
+    font-size: 13px;
+    font-weight: 700;
+    font-family:'Cairo',sans-serif;
+  }
+  .field input, .field select, .field textarea{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family:'Tajawal',sans-serif;
+    font-size: 14px;
+    outline:none;
+    background: var(--cream);
+    color: var(--navy);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color: var(--blue);
+    background:#fff;
+  }
+  .field textarea{ resize: vertical; min-height: 70px; }
+
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  .img-preview{
+    width:100%;
+    aspect-ratio: 4/3;
+    border-radius: 10px;
+    background: var(--cream);
+    border: 1px dashed var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color: var(--slate);
+    font-size: 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .img-preview img{ width:100%; height:100%; object-fit:cover; }
+
+  .panel-actions{
+    display:flex;
+    gap:10px;
+    margin-top: 18px;
+  }
+  .btn-primary, .btn-ghost{
+    flex:1;
+    padding: 12px;
+    border-radius: 9px;
+    border:none;
+    font-family:'Cairo',sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor:pointer;
+    transition: opacity .15s, background .15s;
+  }
+  .btn-primary{ background: var(--blue); color:#fff; }
+  .btn-primary:hover{ opacity:0.9; }
+  .btn-ghost{ background: var(--cream); color: var(--navy); border:1px solid var(--line); }
+  .btn-ghost:hover{ background: #eee; }
+
+  .login-icon{
+    width:48px;height:48px;
+    border-radius:50%;
+    background: var(--navy);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+    margin: 0 auto 14px;
+  }
+
+  .toast{
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: var(--cream);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    z-index: 200;
+    opacity:0;
+    transform: translateY(10px);
+    transition: all .25s;
+    pointer-events:none;
+  }
+  .toast.show{ opacity:1; transform: translateY(0); }
+
+  .admin-bar{
+    display:none;
+    background: var(--blue);
+    color:#fff;
+    text-align:center;
+    font-size: 13px;
+    padding: 8px;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+  }
+  body.admin .admin-bar{ display:block; }
+  .admin-bar button{
+    background: rgba(255,255,255,0.2);
+    border:none;
+    color:#fff;
+    border-radius:6px;
+    padding: 3px 10px;
+    font-size:12px;
+    margin-right: 10px;
+    cursor:pointer;
+    font-family:'Tajawal',sans-serif;
+  }
+
+  @media (max-width: 480px){
+    .row2{ grid-template-columns: 1fr; }
+    .topbar{ padding: 14px 16px; }
+    .hero{ padding: 24px 16px 12px; }
+    .grid{ padding: 14px 16px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-bar">
+  وضع التعديل مفعّل — التغييرات تظهر لكل الزوار
+  <button onclick="exitAdmin()">خروج</button>
+</div>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      تكنو — حمص
+      <small>كتالوج الأجهزة المتوفرة</small>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="بحث عن جهاز...">
+  </div>
+  <button class="lock-btn" onclick="openLogin()" title="تسجيل دخول المسؤول">🔒</button>
+</div>
+
+<div class="hero">
+  <h1>أجهزة <span>Tecno</span> المتوفرة حالياً</h1>
+  <p>قائمة محدّثة بالموديلات والمواصفات والأسعار — تواصل معنا للطلب أو الاستفسار</p>
+  <div class="filters" id="filters">
+    <button class="filter-chip active" data-filter="all">الكل</button>
+    <button class="filter-chip" data-filter="in">متوفر</button>
+    <button class="filter-chip" data-filter="out">غير متوفر</button>
+  </div>
+</div>
+
+<div class="grid" id="grid">
+  <!-- cards injected here -->
+</div>
+
+<button class="add-fab admin-only" onclick="openEditor()" title="إضافة جهاز">+</button>
+
+<!-- Login overlay -->
+<div class="overlay" id="loginOverlay">
+  <div class="panel" style="max-width:340px; text-align:center;">
+    <div class="login-icon">🔒</div>
+    <h2 style="text-align:center;">دخول المسؤول</h2>
+    <p class="sub" style="text-align:center;">أدخل كلمة المرور للتعديل على الكتالوج</p>
+    <div class="field">
+      <input type="password" id="passInput" placeholder="كلمة المرور" autocomplete="off">
+    </div>
+    <div class="panel-actions">
+      <button class="btn-ghost" onclick="closeLogin()">إلغاء</button>
+      <button class="btn-primary" onclick="tryLogin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editor overlay -->
+<div class="overlay" id="editorOverlay">
+  <div class="panel">
+    <h2 id="editorTitle">إضافة جهاز جديد</h2>
+    <p class="sub">هذه التغييرات ستظهر فوراً لكل من يفتح الموقع</p>
+
+    <div class="img-preview" id="imgPreview" onclick="document.getElementById('imgInput').click()">
+      اضغط لرفع صورة الجهاز
+    </div>
+    <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="handleImage(event)">
+
+    <div class="field">
+      <label>اسم الجهاز</label>
+      <input type="text" id="f_name" placeholder="مثال: Tecno Spark 30">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>السعر</label>
+        <input type="text" id="f_price" placeholder="مثال: 120 $">
+      </div>
+      <div class="field">
+        <label>الحالة</label>
+        <select id="f_status">
+          <option value="in">متوفر</option>
+          <option value="out">غير متوفر</option>
+          <option value="qty">كمية محددة</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" id="qtyField" style="display:none;">
+      <label>الكمية المتوفرة</label>
+      <input type="number" id="f_qty" placeholder="مثال: 5" min="0">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>الذاكرة (RAM)</label>
+        <input type="text" id="f_ram" placeholder="مثال: 8GB">
+      </div>
+      <div class="field">
+        <label>التخزين</label>
+        <input type="text" id="f_storage" placeholder="مثال: 256GB">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>الشاشة</label>
+        <input type="text" id="f_screen" placeholder="مثال: 6.7 AMOLED">
+      </div>
+      <div class="field">
+        <label>البطارية</label>
+        <input type="text" id="f_battery" placeholder="مثال: 5000mAh">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>مواصفات إضافية (اختياري)</label>
+      <textarea id="f_extra" placeholder="مثال: كاميرا 108MP، معالج Helio G99، شاحن 33W..."></textarea>
+    </div>
+
+    <div class="panel-actions">
+      <button class="btn-ghost" onclick="closeEditor()">إلغاء</button>
+      <button class="btn-primary" onclick="saveDevice()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PASSWORD = "tecno2026"; // يمكنك تغيير كلمة السر هنا
+const STORAGE_KEY = "tecno_devices";
+
+let devices = [];
+let editingId = null;
+let currentFilter = "all";
+let currentSearch = "";
+
+// ---------- Storage helpers ----------
+async function loadDevices(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    devices = res ? JSON.parse(res.value) : [];
+  }catch(e){
+    devices = [];
+  }
+  render();
+}
+
+async function saveDevices(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(devices), true);
+  }catch(e){
+    showToast("تعذّر الحفظ، حاول مرة أخرى");
+  }
+}
+
+// ---------- Admin auth ----------
+function isAdmin(){ return sessionStorage.getItem("tecno_admin") === "yes"; }
+
+function openLogin(){
+  document.getElementById('loginOverlay').classList.add('open');
+  document.getElementById('passInput').value = "";
+  setTimeout(()=>document.getElementById('passInput').focus(), 50);
+}
+function closeLogin(){ document.getElementById('loginOverlay').classList.remove('open'); }
+
+function tryLogin(){
+  const val = document.getElementById('passInput').value;
+  if(val === ADMIN_PASSWORD){
+    sessionStorage.setItem("tecno_admin","yes");
+    document.body.classList.add("admin");
+    closeLogin();
+    showToast("تم تفعيل وضع التعديل");
+    render();
+  }else{
+    showToast("كلمة المرور غير صحيحة");
+  }
+}
+function exitAdmin(){
+  sessionStorage.removeItem("tecno_admin");
+  document.body.classList.remove("admin");
+  showToast("تم الخروج من وضع التعديل");
+  render();
+}
+
+// ---------- Editor ----------
+let tempImage = "";
+
+function openEditor(device){
+  editingId = device ? device.id : null;
+  document.getElementById('editorTitle').textContent = device ? "تعديل الجهاز" : "إضافة جهاز جديد";
+  document.getElementById('f_name').value = device?.name || "";
+  document.getElementById('f_price').value = device?.price || "";
+  document.getElementById('f_status').value = device?.status || "in";
+  document.getElementById('f_qty').value = device?.qty || "";
+  document.getElementById('f_ram').value = device?.ram || "";
+  document.getElementById('f_storage').value = device?.storage || "";
+  document.getElementById('f_screen').value = device?.screen || "";
+  document.getElementById('f_battery').value = device?.battery || "";
+  document.getElementById('f_extra').value = device?.extra || "";
+  tempImage = device?.image || "";
+  updateImgPreview();
+  toggleQtyField();
+  document.getElementById('editorOverlay').classList.add('open');
+}
+function closeEditor(){
+  document.getElementById('editorOverlay').classList.remove('open');
+  editingId = null;
+  tempImage = "";
+}
+
+document.getElementById('f_status').addEventListener('change', toggleQtyField);
+function toggleQtyField(){
+  document.getElementById('qtyField').style.display =
+    document.getElementById('f_status').value === 'qty' ? 'block' : 'none';
+}
+
+function updateImgPreview(){
+  const el = document.getElementById('imgPreview');
+  if(tempImage){
+    el.innerHTML = `<img src="${tempImage}" alt="">`;
+  }else{
+    el.innerHTML = "اضغط لرفع صورة الجهاز";
+  }
+}
+
+function handleImage(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  if(file.size > 1.5 * 1024 * 1024){
+    showToast("الصورة كبيرة، اختر صورة أصغر من 1.5MB");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    tempImage = ev.target.result;
+    updateImgPreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveDevice(){
+  const name = document.getElementById('f_name').value.trim();
+  if(!name){ showToast("أدخل اسم الجهاز"); return; }
+
+  const data = {
+    id: editingId || ("d" + Date.now()),
+    name,
+    price: document.getElementById('f_price').value.trim(),
+    status: document.getElementById('f_status').value,
+    qty: document.getElementById('f_qty').value,
+    ram: document.getElementById('f_ram').value.trim(),
+    storage: document.getElementById('f_storage').value.trim(),
+    screen: document.getElementById('f_screen').value.trim(),
+    battery: document.getElementById('f_battery').value.trim(),
+    extra: document.getElementById('f_extra').value.trim(),
+    image: tempImage
+  };
+
+  if(editingId){
+    const idx = devices.findIndex(d=>d.id===editingId);
+    if(idx>-1) devices[idx] = data;
+  }else{
+    devices.unshift(data);
+  }
+
+  await saveDevices();
+  closeEditor();
+  showToast("تم الحفظ بنجاح");
+  render();
+}
+
+async function deleteDevice(id){
+  if(!confirm("هل تريد حذف هذا الجهاز؟")) return;
+  devices = devices.filter(d=>d.id!==id);
+  await saveDevices();
+  showToast("تم الحذف");
+  render();
+}
+
+// ---------- Filters / search ----------
+document.getElementById('searchInput').addEventListener('input', e=>{
+  currentSearch = e.target.value.trim().toLowerCase();
+  render();
+});
+document.querySelectorAll('.filter-chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    render();
+  });
+});
+
+// ---------- Render ----------
+function statusBadge(d){
+  if(d.status === 'in') return `<span class="badge in">متوفر</span>`;
+  if(d.status === 'out') return `<span class="badge out">غير متوفر</span>`;
+  if(d.status === 'qty') return `<span class="badge qty">${d.qty || 0} متوفر</span>`;
+  return '';
+}
+
+function specRow(label, value){
+  if(!value) return '';
+  return `<div class="spec-row"><span>${label}</span><b>${value}</b></div>`;
+}
+
+function render(){
+  document.body.classList.toggle('admin', isAdmin());
+
+  const grid =
